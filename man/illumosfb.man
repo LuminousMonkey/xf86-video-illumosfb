@@ -1,0 +1,79 @@
+.\" Copyright (c) 2026 Mike Aldred
+.\"
+.\" Permission to use, copy, modify, and distribute this software for any
+.\" purpose with or without fee is hereby granted, provided that the above
+.\" copyright notice and this permission notice appear in all copies.
+.\"
+.\" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+.\" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+.\" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+.\" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+.\" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+.\" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+.\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+.\"
+.ds q \N'34'
+.TH ILLUMOSFB __drivermansuffix__ __vendorversion__
+.SH NAME
+illumosfb \- video driver for illumos UEFI framebuffers
+.SH SYNOPSIS
+.nf
+.B "Section \*qDevice\*q"
+.BI "  Identifier \*q" devname \*q
+.B  "  Driver \*qillumosfb\*q"
+\ \ ...
+.B EndSection
+.fi
+.SH DESCRIPTION
+.B illumosfb
+is an __xservername__ driver for illumos systems using the UEFI GOP
+framebuffer exposed via
+.BR /dev/fb0 .
+It provides an unaccelerated framebuffer suitable for running a 2D X11
+desktop on systems where no native GPU driver is available.
+.PP
+The driver queries framebuffer parameters (resolution, depth, pitch) via
+the
+.B FBIOGATTR
+ioctl, maps the framebuffer into userspace, and uses ShadowFB for
+software rendering.
+Console switching is handled via
+.BR KDSETMODE .
+.PP
+The resolution is fixed to whatever the UEFI GOP firmware set at boot
+time.
+No mode switching is supported.
+.SH SUPPORTED HARDWARE
+.B illumosfb
+works with any illumos system that exposes a UEFI GOP framebuffer
+through the kernel's
+.B gfxp_bitmap
+driver at
+.BR /dev/fb0 .
+This includes systems with GPUs that lack a native illumos driver
+(e.g.\& Nvidia Blackwell, recent AMD, or Intel Arc).
+.SH CONFIGURATION DETAILS
+Please refer to __xconfigfile__(__filemansuffix__) for general
+configuration details.
+This driver does not currently support any driver-specific options.
+.PP
+This driver can be used with a minimal
+.B __xconfigfile__
+configuration:
+.PP
+.nf
+.B "Section \*qDevice\*q"
+.B "    Identifier \*qCard0\*q"
+.B "    Driver     \*qillumosfb\*q"
+.B "EndSection"
+.fi
+.SH "SEE ALSO"
+__xservername__(__appmansuffix__), __xconfigfile__(__filemansuffix__), Xserver(__appmansuffix__), X(__miscmansuffix__)
+.SH AUTHORS
+Mike Aldred.
+.PP
+Based on the
+.B wsfb
+driver by Matthieu Herrb and the
+.B scfb
+driver from FreeBSD.

@@ -1,0 +1,39 @@
+# Compiled objects and libraries
+*.o
+*.lo
+*.la
+*.so
+*.libs/
+.deps/
+
+# Autotools generated files
+aclocal.m4
+autom4te.cache/
+compile
+config.guess
+config.h
+config.h.in
+config.h.in~
+config.log
+config.status
+config.sub
+configure
+depcomp
+install-sh
+libtool
+ltmain.sh
+missing
+stamp-h1
+Makefile.in
+src/Makefile.in
+man/Makefile.in
+Makefile
+src/Makefile
+man/Makefile
+
+# Man page build output
+man/illumosfb.4
+
+# Distribution tarballs
+*.tar.xz
+*.tar.gz
